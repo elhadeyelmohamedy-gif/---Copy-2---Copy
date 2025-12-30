@@ -1,0 +1,150 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "E:\\AI\\ROKHAM_MISR\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{BDF2CA2D-A4E2-111D-054B-FF5E9FAC3D01}|BasetWeb.csproj|e:\\ai\\rokham_misr\\pages\\checkout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BDF2CA2D-A4E2-111D-054B-FF5E9FAC3D01}|BasetWeb.csproj|solutionrelative:pages\\checkout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BDF2CA2D-A4E2-111D-054B-FF5E9FAC3D01}|BasetWeb.csproj|e:\\ai\\rokham_misr\\services\\cartservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BDF2CA2D-A4E2-111D-054B-FF5E9FAC3D01}|BasetWeb.csproj|solutionrelative:services\\cartservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BDF2CA2D-A4E2-111D-054B-FF5E9FAC3D01}|BasetWeb.csproj|e:\\ai\\rokham_misr\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{BDF2CA2D-A4E2-111D-054B-FF5E9FAC3D01}|BasetWeb.csproj|solutionrelative:appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BDF2CA2D-A4E2-111D-054B-FF5E9FAC3D01}|BasetWeb.csproj|e:\\ai\\rokham_misr\\pages\\customers\\register.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BDF2CA2D-A4E2-111D-054B-FF5E9FAC3D01}|BasetWeb.csproj|solutionrelative:pages\\customers\\register.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BDF2CA2D-A4E2-111D-054B-FF5E9FAC3D01}|BasetWeb.csproj|e:\\ai\\rokham_misr\\pages\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BDF2CA2D-A4E2-111D-054B-FF5E9FAC3D01}|BasetWeb.csproj|solutionrelative:pages\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BDF2CA2D-A4E2-111D-054B-FF5E9FAC3D01}|BasetWeb.csproj|e:\\ai\\rokham_misr\\pages\\customers\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BDF2CA2D-A4E2-111D-054B-FF5E9FAC3D01}|BasetWeb.csproj|solutionrelative:pages\\customers\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BDF2CA2D-A4E2-111D-054B-FF5E9FAC3D01}|BasetWeb.csproj|e:\\ai\\rokham_misr\\pages\\order.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BDF2CA2D-A4E2-111D-054B-FF5E9FAC3D01}|BasetWeb.csproj|solutionrelative:pages\\order.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 4,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{eefa5220-e298-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{cce594b6-0c39-4442-ba28-10c64ac7e89f}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Checkout.cshtml",
+              "DocumentMoniker": "E:\\AI\\ROKHAM_MISR\\Pages\\Checkout.cshtml",
+              "RelativeDocumentMoniker": "Pages\\Checkout.cshtml",
+              "ToolTip": "E:\\AI\\ROKHAM_MISR\\Pages\\Checkout.cshtml",
+              "RelativeToolTip": "Pages\\Checkout.cshtml",
+              "ViewState": "AgIAAGUAAAAAAAAAAAAAAHMAAAAoAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-18T09:02:16.533Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "CartService.cs",
+              "DocumentMoniker": "E:\\AI\\ROKHAM_MISR\\Services\\CartService.cs",
+              "RelativeDocumentMoniker": "Services\\CartService.cs",
+              "ToolTip": "E:\\AI\\ROKHAM_MISR\\Services\\CartService.cs",
+              "RelativeToolTip": "Services\\CartService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAKUAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-12T19:46:03.614Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "E:\\AI\\ROKHAM_MISR\\appsettings.json",
+              "RelativeDocumentMoniker": "appsettings.json",
+              "ToolTip": "E:\\AI\\ROKHAM_MISR\\appsettings.json",
+              "RelativeToolTip": "appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABcAAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-08-12T18:35:42.427Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "E:\\AI\\ROKHAM_MISR\\Pages\\Index.cshtml",
+              "RelativeDocumentMoniker": "Pages\\Index.cshtml",
+              "ToolTip": "E:\\AI\\ROKHAM_MISR\\Pages\\Index.cshtml",
+              "RelativeToolTip": "Pages\\Index.cshtml",
+              "ViewState": "AgIAAPwAAAAAAAAAAAAAAB8AAABDAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-10T09:02:17.995Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Order.cshtml",
+              "DocumentMoniker": "E:\\AI\\ROKHAM_MISR\\Pages\\Order.cshtml",
+              "RelativeDocumentMoniker": "Pages\\Order.cshtml",
+              "ToolTip": "E:\\AI\\ROKHAM_MISR\\Pages\\Order.cshtml",
+              "RelativeToolTip": "Pages\\Order.cshtml",
+              "ViewState": "AgIAAHUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-07-15T13:01:00.412Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Register.cshtml",
+              "DocumentMoniker": "E:\\AI\\ROKHAM_MISR\\Pages\\Customers\\Register.cshtml",
+              "RelativeDocumentMoniker": "Pages\\Customers\\Register.cshtml",
+              "ToolTip": "E:\\AI\\ROKHAM_MISR\\Pages\\Customers\\Register.cshtml",
+              "RelativeToolTip": "Pages\\Customers\\Register.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAGUAAABHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-07-15T11:24:43.653Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "E:\\AI\\ROKHAM_MISR\\Pages\\Customers\\Index.cshtml",
+              "RelativeDocumentMoniker": "Pages\\Customers\\Index.cshtml",
+              "ToolTip": "E:\\AI\\ROKHAM_MISR\\Pages\\Customers\\Index.cshtml",
+              "RelativeToolTip": "Pages\\Customers\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-07-15T11:24:40.61Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

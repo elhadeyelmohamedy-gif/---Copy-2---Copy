@@ -1,0 +1,339 @@
+@page
+@model IndexModel
+@using BasetWeb.Extensions
+@{
+    ViewData["Title"] = "الصفحة الرئيسية";
+}
+
+<!-- Hero Banner -->
+<section class="hero-banner">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <div class="hero-content">
+                    <h1 class="hero-title">
+                        مرحباً بك في <span class="text-gradient">الهدى المحمدى</span>
+                    </h1>
+                    <div class="hero-subtitle-container">
+                        <p class="hero-subtitle-gold">
+                            "الهدى المحمدى  للمنظفات"
+                        </p>
+                        <p class="hero-subtitle-description">
+
+                            متجر متخصص في المنظفات.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="hero-actions">
+                    @if (User.Identity?.IsAuthenticated != true)
+                    {
+                    <a asp-page="/PhoneLogin" class="btn btn-primary btn-lg">
+                        <i class="bi bi-gem me-2"></i>ابدأ التسوق الآن
+                    </a>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<<!-- ============================= -->
+<!-- شركاء النجاح -->
+<!-- ============================= -->
+<section class="py-5">
+    <div class="container">
+
+        <!-- العنوان -->
+        <div class="text-center mb-4">
+            <p class="hero-subtitle-gold">
+                شركاء النجاح
+            </p>
+        </div>
+
+        <div class="row align-items-center">
+
+            <!-- ====== الشمال: من 1 إلى 9 ====== -->
+            <div class="col-lg-6 mb-4 mb-lg-0">
+                <div id="partnersCarouselLeft"
+                     class="carousel slide"
+                     data-bs-ride="carousel"
+                     data-bs-interval="1000">
+
+                    <div class="carousel-inner rounded shadow">
+
+                        @for (int i = 1; i <= 9; i++)
+                        {
+                        <div class="carousel-item @(i == 1 ? "active" : "")">
+                            <img src="~/images/partners/@($"{i}.jpg")"
+                                 class="d-block w-100"
+                                 style="height:260px; object-fit:contain;"
+                                 alt="شريك نجاح @i" />
+                        </div>
+                        }
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- ====== اليمين: من 10 إلى 22 ====== -->
+            <div class="col-lg-6">
+                <div id="partnersCarouselRight"
+                     class="carousel slide"
+                     data-bs-ride="carousel"
+                     data-bs-interval="1000">
+
+                    <div class="carousel-inner rounded shadow">
+
+                        @for (int i = 10; i <= 22; i++)
+                        {
+                        <div class="carousel-item @(i == 10 ? "active" : "")">
+                            <img src="~/images/partners/@($"{i}.jpg")"
+                                 class="d-block w-100"
+                                 style="height:260px; object-fit:contain;"
+                                 alt="شريك نجاح @i" />
+                        </div>
+                        }
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Categories Quick Access -->
+<section class="categories-quick">
+    <div class="container">
+        <div class="row">
+            @foreach (var category in Model.Categories)
+            {
+            <div class="col-lg-2 col-md-3 col-sm-4 col-6">
+                <a asp-page="/Catalog" asp-route-category="@category.Name" class="category-quick-item @(category.IsAvailable ? "available" : "unavailable")">
+                    <div class="category-icon">
+                        @if (category.Name.Contains("رخام") || category.Name.Contains("طبيعي"))
+                            {
+                        <i class="bi bi-gem"></i>
+                            }
+                            else if (category.Name.Contains("صناعي") || category.Name.Contains("كوارتز"))
+                            {
+                        <i class="bi bi-square"></i>
+                            }
+                            else if (category.Name.Contains("جرانيت"))
+                            {
+                        <i class="bi bi-hexagon"></i>
+                            }
+                            else if (category.Name.Contains("حجر") || category.Name.Contains("أحجار"))
+                            {
+                        <i class="bi bi-pentagon"></i>
+                            }
+                            else if (category.Name.Contains("بازلت"))
+                            {
+                        <i class="bi bi-octagon"></i>
+                            }
+                            else if (category.Name.Contains("ترافرتين"))
+                            {
+                        <i class="bi bi-diamond"></i>
+                            }
+                            else
+                            {
+                        <i class="bi bi-gem"></i>
+                            }
+                    </div>
+                    <span class="category-name">@category.Name</span>
+                    <small class="category-count">(@category.ProductCount منتج)</small>
+                    <div class="availability-status">
+                        @if (category.IsAvailable)
+                            {
+                        <span class="status-available">
+                            <i class="bi bi-check-circle"></i> متاحة الآن
+                        </span>
+                            }
+                            else
+                            {
+                        <span class="status-unavailable">
+                            <i class="bi bi-x-circle"></i> غير متاحة
+                        </span>
+                            }
+                    </div>
+                </a>
+            </div>
+            }
+        </div>
+    </div>
+</section>
+
+@if (Model.FeaturedProducts.Any())
+{
+    <!-- Featured Products -->
+<section class="products-section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">المنتجات المميزة</h2>
+            <a asp-page="/Catalog" class="view-all-link">عرض الكل <i class="bi bi-arrow-left"></i></a>
+        </div>
+        <div class="row g-3">
+            @foreach (var product in Model.FeaturedProducts)
+                {
+            <div class="col-lg-2 col-md-3 col-sm-4 col-6">
+                <div class="product-card">
+                    <div class="product-image">
+                        @if (!string.IsNullOrEmpty(product.ImageUrl))
+                                {
+                        <img src="@product.ImageUrl" alt="@product.Name" />
+                                }
+                                else
+                                {
+                        <div class="product-placeholder">
+                            <i class="bi bi-image"></i>
+                        </div>
+                                }
+                    </div>
+                    <div class="product-info">
+                        <h5 class="product-name">@product.Name</h5>
+                        <p class="product-price">@product.Price.ToEgyptianCurrency()</p>
+                        <div class="product-actions">
+                            @if (User.Identity?.IsAuthenticated == true)
+                                    {
+                            <form method="post" asp-page-handler="AddToCart" class="d-inline w-100">
+                                <input type="hidden" name="productId" value="@product.Id" />
+                                <input type="hidden" name="quantity" value="1" />
+                                <button type="submit" class="btn btn-primary btn-sm w-100">
+                                    <i class="bi bi-cart-plus"></i> أضف للسلة
+                                </button>
+                            </form>
+                                    }
+                                    else
+                                    {
+                            <a asp-page="/PhoneLogin" class="btn btn-outline-primary btn-sm w-100">
+                                <i class="bi bi-phone"></i> سجل دخول
+                            </a>
+                                    }
+                        </div>
+                    </div>
+                </div>
+            </div>
+                }
+        </div>
+    </div>
+</section>
+}
+
+@if (Model.NewProducts.Any())
+{
+    <!-- New Products -->
+<section class="products-section bg-light">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">المنتجات الجديدة</h2>
+            <a asp-page="/Catalog" class="view-all-link">عرض الكل <i class="bi bi-arrow-left"></i></a>
+        </div>
+        <div class="row g-3">
+            @foreach (var product in Model.NewProducts)
+                {
+            <div class="col-lg-3 col-md-4 col-sm-6">
+                <div class="product-card">
+                    <div class="product-badge">جديد</div>
+                    <div class="product-image">
+                        @if (!string.IsNullOrEmpty(product.ImageUrl))
+                                {
+                        <img src="@product.ImageUrl" alt="@product.Name" />
+                                }
+                                else
+                                {
+                        <div class="product-placeholder">
+                            <i class="bi bi-image"></i>
+                        </div>
+                                }
+                    </div>
+                    <div class="product-info">
+                        <h5 class="product-name">@product.Name</h5>
+                        <p class="product-description">@product.Description</p>
+                        <p class="product-price">@product.Price.ToEgyptianCurrency()</p>
+                        <div class="product-actions">
+                            @if (User.Identity?.IsAuthenticated == true)
+                                    {
+                            <form method="post" asp-page-handler="AddToCart" class="d-inline w-100">
+                                <input type="hidden" name="productId" value="@product.Id" />
+                                <input type="hidden" name="quantity" value="1" />
+                                <button type="submit" class="btn btn-primary w-100">
+                                    <i class="bi bi-cart-plus"></i> أضف للسلة
+                                </button>
+                            </form>
+                                    }
+                                    else
+                                    {
+                            <a asp-page="/PhoneLogin" class="btn btn-outline-primary w-100">
+                                <i class="bi bi-phone"></i> سجل دخول
+                            </a>
+                                    }
+                        </div>
+                    </div>
+                </div>
+            </div>
+                }
+        </div>
+    </div>
+</section>
+}
+
+@if (Model.PopularProducts.Any())
+{
+    <!-- Popular Products -->
+<section class="products-section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">المنتجات الشائعة</h2>
+            <a asp-page="/Catalog" class="view-all-link">عرض الكل <i class="bi bi-arrow-left"></i></a>
+        </div>
+        <div class="row g-3">
+            @foreach (var product in Model.PopularProducts)
+                {
+            <div class="col-lg-3 col-md-4 col-sm-6">
+                <div class="product-card">
+                    <div class="product-badge popular">شائع</div>
+                    <div class="product-image">
+                        @if (!string.IsNullOrEmpty(product.ImageUrl))
+                                {
+                        <img src="@product.ImageUrl" alt="@product.Name" />
+                                }
+                                else
+                                {
+                        <div class="product-placeholder">
+                            <i class="bi bi-image"></i>
+                        </div>
+                                }
+                    </div>
+                    <div class="product-info">
+                        <h5 class="product-name">@product.Name</h5>
+                        <p class="product-description">@product.Description</p>
+                        <p class="product-price">@product.Price.ToEgyptianCurrency()</p>
+                        <div class="product-actions">
+                            @if (User.Identity?.IsAuthenticated == true)
+                                    {
+                            <form method="post" asp-page-handler="AddToCart" class="d-inline w-100">
+                                <input type="hidden" name="productId" value="@product.Id" />
+                                <input type="hidden" name="quantity" value="1" />
+                                <button type="submit" class="btn btn-primary w-100">
+                                    <i class="bi bi-cart-plus"></i> أضف للسلة
+                                </button>
+                            </form>
+                                    }
+                                    else
+                                    {
+                            <a asp-page="/PhoneLogin" class="btn btn-outline-primary w-100">
+                                <i class="bi bi-phone"></i> سجل دخول
+                            </a>
+                                    }
+                        </div>
+                    </div>
+                </div>
+            </div>
+                }
+        </div>
+    </div>
+</section>
+}
+
+

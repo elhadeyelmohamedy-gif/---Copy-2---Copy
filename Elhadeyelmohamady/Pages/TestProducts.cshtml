@@ -1,0 +1,68 @@
+@page
+@model BasetWeb.Pages.TestProductsModel
+@{
+    ViewData["Title"] = "اختبار المنتجات";
+}
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h4>اختبار جلب المنتجات من قاعدة البيانات</h4>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        <button type="submit" class="btn btn-primary">جلب المنتجات</button>
+                    </form>
+                    
+                    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+                    {
+                        <div class="alert alert-danger mt-3">
+                            <strong>خطأ:</strong> @Model.ErrorMessage
+                        </div>
+                    }
+                    
+                    @if (Model.Products != null && Model.Products.Count > 0)
+                    {
+                        <div class="alert alert-success mt-3">
+                            <strong>تم جلب @Model.Products.Count منتج من قاعدة البيانات:</strong>
+                        </div>
+                        
+                        <table class="table table-striped mt-3">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>الاسم</th>
+                                    <th>السعر</th>
+                                    <th>الكمية</th>
+                                    <th>الفئة</th>
+                                    <th>نشط</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var product in Model.Products)
+                                {
+                                    <tr>
+                                        <td>@product.Id</td>
+                                        <td>@product.Name</td>
+                                        <td>@product.Price.ToString("C")</td>
+                                        <td>@product.AvailableQuantity</td>
+                                        <td>@product.Category</td>
+                                        <td>@(product.IsActive ? "نعم" : "لا")</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    }
+                    else if (Model.Products != null)
+                    {
+                        <div class="alert alert-warning mt-3">
+                            لا توجد منتجات في قاعدة البيانات
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

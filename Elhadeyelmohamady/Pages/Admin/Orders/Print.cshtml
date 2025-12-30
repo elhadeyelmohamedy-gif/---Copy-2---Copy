@@ -1,0 +1,95 @@
+@page "{id:int}"
+@model BasetWeb.Pages.Admin.Orders.PrintModel
+@{
+    Layout = null;
+    ViewData["Title"] = "طباعة الطلب";
+}
+
+<div class="container my-4">
+
+    <div class="d-flex justify-content-between mb-3">
+        <a asp-page="./Index" class="btn btn-outline-secondary">
+            ← رجوع لإدارة الطلبات
+        </a>
+
+        <button onclick="window.print()" class="btn btn-primary">
+            🖨️ طباعة
+        </button>
+    </div>
+
+    @if (Model.Order == null)
+    {
+        <div class="alert alert-danger text-center">
+            الطلب غير موجود
+        </div>
+    }
+    else
+    {
+        <div class="border p-4">
+
+            <h2 class="text-center mb-1">الهدى المحمدى</h2>
+            <p class="text-center text-muted mb-4">
+                فاتورة / أمر توريد
+            </p>
+
+            <hr />
+
+            <div class="row mb-3">
+                <div class="col-6">
+                    <strong>اسم العميل:</strong> @Model.Order.CustomerName
+                </div>
+                <div class="col-6 text-end">
+                    <strong>رقم الطلب:</strong> #@Model.Order.Id
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-6">
+                    <strong>الهاتف:</strong> @Model.Order.PhoneNumber
+                </div>
+                <div class="col-6 text-end">
+                    <strong>التاريخ:</strong> @Model.Order.OrderDate.ToString("dd/MM/yyyy")
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <strong>العنوان:</strong> @Model.Order.Address
+            </div>
+
+            <table class="table table-bordered mt-4">
+                <thead class="table-light">
+                    <tr>
+                        <th>الصنف</th>
+                        <th>الكمية</th>
+                        <th>السعر</th>
+                        <th>الإجمالي</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>@Model.Order.ProductName</td>
+                        <td>@Model.Order.Quantity</td>
+                        <td>@(Model.Order.TotalPrice / Model.Order.Quantity)</td>
+                        <td>@Model.Order.TotalPrice</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h4 class="text-end mt-3">
+                الإجمالي الكلي: <strong>@Model.Order.TotalPrice</strong>
+            </h4>
+        </div>
+    }
+</div>
+
+<style>
+@@media print {
+    button, a {
+        display: none !important;
+    }
+
+    body {
+        background: white;
+    }
+}
+</style>

@@ -1,0 +1,48 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "E:\\AI\\ROKHAM_MISR\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{BDF2CA2D-A4E2-111D-054B-FF5E9FAC3D01}|BasetWeb.csproj|e:\\ai\\rokham_misr\\basetweb.csproj||{04B8AB82-A572-4FEF-95CE-5222444B6B64}|",
+      "RelativeMoniker": "D:0:0:{BDF2CA2D-A4E2-111D-054B-FF5E9FAC3D01}|BasetWeb.csproj|solutionrelative:basetweb.csproj||{04B8AB82-A572-4FEF-95CE-5222444B6B64}|"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 3,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{eefa5220-e298-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "BasetWeb",
+              "DocumentMoniker": "E:\\AI\\ROKHAM_MISR\\BasetWeb.csproj",
+              "RelativeDocumentMoniker": "BasetWeb.csproj",
+              "ToolTip": "E:\\AI\\ROKHAM_MISR\\BasetWeb.csproj",
+              "RelativeToolTip": "BasetWeb.csproj",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2025-08-12T18:18:54.816Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

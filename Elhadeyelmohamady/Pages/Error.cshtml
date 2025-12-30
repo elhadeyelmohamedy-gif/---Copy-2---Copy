@@ -1,0 +1,37 @@
+﻿@page
+@model ErrorModel
+@{
+    ViewData["Title"] = "خطأ";
+}
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+            <div class="card marble-card text-center">
+                <div class="card-body p-5">
+                    <div class="mb-4">
+                        <i class="bi bi-exclamation-triangle text-warning" style="font-size: 4rem;"></i>
+                    </div>
+                    <h1 class="text-danger mb-3">عذراً، حدث خطأ!</h1>
+                    <h4 class="text-muted mb-4">حدث خطأ أثناء معالجة طلبك</h4>
+                    
+                    @if (Model.ShowRequestId)
+                    {
+                        <div class="alert alert-info">
+                            <strong>رقم الطلب:</strong> <code>@Model.RequestId</code>
+                        </div>
+                    }
+                    
+                    <div class="d-grid gap-2">
+                        <a href="/" class="btn btn-primary">
+                            <i class="bi bi-house me-2"></i>العودة للرئيسية
+                        </a>
+                        <a href="/Catalog" class="btn btn-outline-primary">
+                            <i class="bi bi-gem me-2"></i>تصفح منتجات الرخام
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

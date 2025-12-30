@@ -1,0 +1,66 @@
+@page
+@model BasetWeb.Pages.OrderTrackingModel
+@{
+    ViewData["Title"] = "تتبع الطلبات";
+}
+
+<h2 class="mb-4">تتبع طلباتك (آخر 30 يوم)</h2>
+
+@if (!Model.Orders.Any())
+{
+    <div class="alert alert-info">
+        لا توجد طلبات
+    </div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>#</th>
+                    <th>التاريخ</th>
+                    <th>الحالة</th>
+                    <th>الإجمالي</th>
+                    <th>التفاصيل</th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var o in Model.Orders)
+            {
+                <tr>
+                    <td>@o.Id</td>
+                    <td>@o.OrderDate.ToString("dd/MM/yyyy")</td>
+                    <td>
+                        <span class="badge
+                            @(o.Status == "جديد" ? "bg-secondary" :
+                              o.Status == "قيد التنفيذ" ? "bg-warning text-dark" :
+                              o.Status == "تم" ? "bg-success" :
+                              "bg-danger")">
+                            @o.Status
+                        </span>
+                    </td>
+                    <td>@o.TotalPrice.ToString("C")</td>
+                    <td>
+                        <button class="btn btn-sm btn-outline-primary"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#order-@o.Id">
+                            عرض
+                        </button>
+                    </td>
+                </tr>
+
+                <!-- تفاصيل الطلب -->
+                <tr class="collapse bg-light" id="order-@o.Id">
+                    <td colspan="5">
+                        <strong>الاسم:</strong> @o.CustomerName <br />
+                        <strong>الهاتف:</strong> @o.PhoneNumber <br />
+                        <strong>العنوان:</strong> @o.Address <br />
+                        <strong>ملاحظات:</strong> @(o.Notes ?? "-")
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+}

@@ -1,0 +1,43 @@
+using BasetWeb.Models;
+using BasetWeb.Services;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+
+namespace BasetWeb.Pages
+{
+    public class OrderModel : PageModel
+    {
+        private readonly ProductService _productService;
+
+        public OrderModel(ProductService productService)
+        {
+            _productService = productService;
+        }
+
+        [BindProperty]
+        public CustomerOrder Order { get; set; } = new();
+
+        public Product? SelectedProduct { get; set; }
+        public List<CustomerOrder> PreviousOrders { get; set; } = new();
+
+        public void OnGet(int id)
+        {
+            Order.ProductId = id;
+            SelectedProduct = _productService.GetProductById(id);
+        }
+
+        public void OnPostCheckPhone()
+        {
+            PreviousOrders = _productService
+                .GetAllOrders()
+                .Where(o => o.PhoneNumber == Order.PhoneNumber)
+                .ToList();
+        }
+
+        public IActionResult OnPost()
+        {
+            _productService.CreateOrder(Order);
+            return RedirectToPage("/OrderTracking", new { orderId = Order.Id });
+        }
+    }
+}

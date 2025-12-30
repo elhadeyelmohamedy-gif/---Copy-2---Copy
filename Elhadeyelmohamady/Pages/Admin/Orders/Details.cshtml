@@ -1,0 +1,76 @@
+@page
+@model BasetWeb.Pages.Admin.Orders.DetailsModel
+
+@{
+    ViewData["Title"] = "تفاصيل الطلب";
+}
+
+<h2 class="mb-4">تفاصيل الطلب</h2>
+
+@if (!string.IsNullOrEmpty(Model.ErrorMessage))
+{
+    <div class="alert alert-danger">
+        @Model.ErrorMessage
+    </div>
+}
+else if (Model.Order != null)
+{
+    <div class="card shadow mb-4">
+        <div class="card-body">
+
+            <h5 class="mb-3">بيانات العميل</h5>
+
+            <p><strong>الاسم:</strong> @Model.Order.CustomerName</p>
+            <p><strong>الهاتف:</strong> @Model.Order.PhoneNumber</p>
+            <p><strong>البريد:</strong> @Model.Order.Email</p>
+            <p><strong>العنوان:</strong> @Model.Order.Address</p>
+
+            <hr />
+
+            <h5 class="mb-3">بيانات الطلب</h5>
+
+            <p><strong>رقم الطلب:</strong> #@Model.Order.Id</p>
+            <p><strong>التاريخ:</strong> @Model.Order.OrderDate.ToString("dd/MM/yyyy")</p>
+            <p><strong>الحالة الحالية:</strong>
+                <span class="badge bg-secondary">@Model.Order.Status</span>
+            </p>
+
+            <p><strong>الصنف:</strong> @Model.Order.ProductName</p>
+            <p><strong>الكمية:</strong> @Model.Order.Quantity</p>
+            <p><strong>الإجمالي:</strong>
+                <span class="fw-bold">@Model.Order.TotalPrice</span>
+            </p>
+
+            <hr />
+
+            <form method="post"
+                  asp-page-handler="ChangeStatus"
+                  asp-route-id="@Model.Order.Id"
+                  class="row g-2">
+
+                <div class="col-md-4">
+                    <select name="status" class="form-select">
+                        <option value="جديد">جديد</option>
+                        <option value="قيد التنفيذ">قيد التنفيذ</option>
+                        <option value="تم">تم</option>
+                        <option value="ملغي">ملغي</option>
+                    </select>
+                </div>
+
+                <div class="col-md-4">
+                    <button class="btn btn-primary w-100">
+                        تحديث الحالة
+                    </button>
+                </div>
+
+                <div class="col-md-4">
+                    <a asp-page="./Index"
+                       class="btn btn-secondary w-100">
+                        رجوع
+                    </a>
+                </div>
+            </form>
+
+        </div>
+    </div>
+}

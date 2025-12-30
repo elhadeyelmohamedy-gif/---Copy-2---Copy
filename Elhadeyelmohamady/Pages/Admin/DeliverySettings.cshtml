@@ -1,0 +1,178 @@
+@page
+@model BasetWeb.Pages.Admin.DeliverySettingsModel
+@{
+    ViewData["Title"] = "إعدادات التوصيل";
+}
+
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1><i class="bi bi-truck me-2"></i>إعدادات التوصيل</h1>
+        <a href="/Admin" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left me-2"></i>العودة للوحة التحكم
+        </a>
+    </div>
+
+    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+    {
+        <div class="alert alert-danger" role="alert">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i> @Model.ErrorMessage
+        </div>
+    }
+
+    @if (!string.IsNullOrEmpty(Model.SuccessMessage))
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="bi bi-check-circle-fill me-2"></i> @Model.SuccessMessage
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0"><i class="bi bi-gear me-2"></i>إعدادات التوصيل</h5>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">تفعيل خدمة التوصيل</label>
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" asp-for="DeliveryEnabled" id="deliveryEnabled">
+                                    <label class="form-check-label" for="deliveryEnabled">
+                                        تفعيل التوصيل
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="DefaultDeliveryFee" class="form-label">رسوم التوصيل الافتراضية (ج.م)</label>
+                                <input asp-for="DefaultDeliveryFee" class="form-control" type="number" step="0.01" min="0" />
+                                <span asp-validation-for="DefaultDeliveryFee" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="MinOrderForFreeDelivery" class="form-label">الحد الأدنى للتوصيل المجاني (ج.م)</label>
+                                <input asp-for="MinOrderForFreeDelivery" class="form-control" type="number" step="0.01" min="0" />
+                                <span asp-validation-for="MinOrderForFreeDelivery" class="text-danger"></span>
+                                <div class="form-text">الطلبات التي تزيد عن هذا المبلغ ستحصل على توصيل مجاني</div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="DeliveryNotice" class="form-label">تنويه رسوم التوصيل للعملاء</label>
+                            <textarea asp-for="DeliveryNotice" class="form-control" rows="3" placeholder="أدخل التنويه الذي سيظهر للعملاء حول رسوم التوصيل"></textarea>
+                            <span asp-validation-for="DeliveryNotice" class="text-danger"></span>
+                            <div class="form-text">هذا النص سيظهر للعملاء في صفحة السلة</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="ContactForDelivery" class="form-label">رسالة التواصل لرسوم التوصيل</label>
+                            <textarea asp-for="ContactForDelivery" class="form-control" rows="2" placeholder="أدخل رسالة التواصل للاستفسار عن رسوم التوصيل"></textarea>
+                            <span asp-validation-for="ContactForDelivery" class="text-danger"></span>
+                            <div class="form-text">هذا النص سيظهر في المعلومات الإضافية بالسلة</div>
+                        </div>
+
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <button type="submit" class="btn btn-success">
+                                <i class="bi bi-check-lg me-2"></i>حفظ الإعدادات
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card">
+                <div class="card-header bg-info text-white">
+                    <h6 class="mb-0"><i class="bi bi-info-circle me-2"></i>معاينة التنويه</h6>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-info small">
+                        <i class="bi bi-info-circle me-2"></i>
+                        <strong>رسوم التوصيل:</strong><br>
+                        <span id="previewNotice">@Model.DeliveryNotice</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mt-3">
+                <div class="card-header bg-success text-white">
+                    <h6 class="mb-0"><i class="bi bi-calculator me-2"></i>حاسبة رسوم التوصيل</h6>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label class="form-label">قيمة الطلب (ج.م)</label>
+                        <input type="number" class="form-control" id="orderValue" step="0.01" min="0" value="500">
+                    </div>
+                    <div class="alert alert-light">
+                        <div class="d-flex justify-content-between">
+                            <span>رسوم التوصيل:</span>
+                            <span id="deliveryFeeResult" class="fw-bold text-success">@Model.DefaultDeliveryFee.ToString("C")</span>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <span>المجموع الكلي:</span>
+                            <span id="totalResult" class="fw-bold">@(500 + Model.DefaultDeliveryFee).ToString("C")</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mt-3">
+                <div class="card-body">
+                    <h6 class="card-title"><i class="bi bi-lightbulb me-2"></i>نصائح</h6>
+                    <ul class="list-unstyled small text-muted">
+                        <li><i class="bi bi-check-circle text-success me-2"></i>استخدم تنويه واضح ومفهوم للعملاء</li>
+                        <li><i class="bi bi-check-circle text-success me-2"></i>حدد الحد الأدنى للتوصيل المجاني بعناية</li>
+                        <li><i class="bi bi-check-circle text-success me-2"></i>أضف معلومات التواصل للاستفسارات</li>
+                        <li><i class="bi bi-check-circle text-success me-2"></i>راجع الإعدادات دورياً</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // معاينة التنويه أثناء الكتابة
+        document.getElementById('DeliveryNotice').addEventListener('input', function() {
+            document.getElementById('previewNotice').textContent = this.value || 'رسوم التوصيل تختلف حسب المنطقة والكمية. سيتم تحديد الرسوم عند تأكيد الطلب.';
+        });
+
+        // حاسبة رسوم التوصيل
+        function updateDeliveryCalculator() {
+            const orderValue = parseFloat(document.getElementById('orderValue').value) || 0;
+            const minForFree = parseFloat(document.getElementById('MinOrderForFreeDelivery').value) || 0;
+            const defaultFee = parseFloat(document.getElementById('DefaultDeliveryFee').value) || 0;
+            
+            let deliveryFee = 0;
+            if (orderValue < minForFree) {
+                deliveryFee = defaultFee;
+            }
+            
+            const total = orderValue + deliveryFee;
+            
+            document.getElementById('deliveryFeeResult').textContent = deliveryFee.toLocaleString('ar-EG', {
+                style: 'currency',
+                currency: 'EGP'
+            });
+            
+            document.getElementById('totalResult').textContent = total.toLocaleString('ar-EG', {
+                style: 'currency',
+                currency: 'EGP'
+            });
+        }
+
+        // ربط الأحداث
+        document.getElementById('orderValue').addEventListener('input', updateDeliveryCalculator);
+        document.getElementById('MinOrderForFreeDelivery').addEventListener('input', updateDeliveryCalculator);
+        document.getElementById('DefaultDeliveryFee').addEventListener('input', updateDeliveryCalculator);
+        
+        // تحديث أولي
+        updateDeliveryCalculator();
+    </script>
+}

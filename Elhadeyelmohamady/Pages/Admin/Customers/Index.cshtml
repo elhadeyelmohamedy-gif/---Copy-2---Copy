@@ -1,0 +1,27 @@
+
+@page
+@model BasetWeb.Pages.Admin.Customers.IndexModel
+@{
+    ViewData["Title"] = "العملاء";
+}
+<h2>العملاء</h2>
+<table class="table">
+<thead><tr><th>#</th><th>الاسم</th><th>الهاتف</th><th>إجراءات</th></tr></thead>
+<tbody>
+@foreach (var c in Model.Customers)
+{
+<tr>
+<td>@c.Id</td>
+<td>@c.CustomerName</td>
+<td>@c.PhoneNumber</td>
+<td>
+<a asp-page="Details" asp-route-id="@c.Id">Preview</a> |
+<a asp-page="Edit" asp-route-id="@c.Id">Edit</a> |
+<form method="post" asp-page-handler="Delete" asp-route-id="@c.Id" style="display:inline">
+<button type="submit">Delete</button>
+</form>
+</td>
+</tr>
+}
+</tbody>
+</table>

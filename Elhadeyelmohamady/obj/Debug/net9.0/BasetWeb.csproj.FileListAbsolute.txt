@@ -1,0 +1,9 @@
+C:\Users\omarsmartdb\Downloads\elhodamohamady_fixed (1)\Elhadeyelmohamady\obj\Debug\net9.0\BasetWeb.csproj.AssemblyReference.cache
+C:\Users\omarsmartdb\Downloads\elhodamohamady_fixed (1)\Elhadeyelmohamady\obj\Debug\net9.0\rpswa.dswa.cache.json
+C:\Users\omarsmartdb\Downloads\elhodamohamady_fixed (1)\Elhadeyelmohamady\obj\Debug\net9.0\BasetWeb.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\omarsmartdb\Downloads\elhodamohamady_fixed (1)\Elhadeyelmohamady\obj\Debug\net9.0\BasetWeb.AssemblyInfoInputs.cache
+C:\Users\omarsmartdb\Downloads\elhodamohamady_fixed (1)\Elhadeyelmohamady\obj\Debug\net9.0\BasetWeb.AssemblyInfo.cs
+C:\Users\omarsmartdb\Downloads\elhodamohamady_fixed (1)\Elhadeyelmohamady\obj\Debug\net9.0\BasetWeb.csproj.CoreCompileInputs.cache
+C:\Users\omarsmartdb\Downloads\elhodamohamady_fixed (1)\Elhadeyelmohamady\obj\Debug\net9.0\BasetWeb.MvcApplicationPartsAssemblyInfo.cache
+C:\Users\omarsmartdb\Downloads\elhodamohamady_fixed (1)\Elhadeyelmohamady\obj\Debug\net9.0\BasetWeb.RazorAssemblyInfo.cache
+C:\Users\omarsmartdb\Downloads\elhodamohamady_fixed (1)\Elhadeyelmohamady\obj\Debug\net9.0\BasetWeb.RazorAssemblyInfo.cs

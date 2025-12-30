@@ -1,0 +1,142 @@
+@page
+@model CatalogModel
+@using BasetWeb.Extensions
+
+@{
+    ViewData["Title"] = "كتالوج المنتجات";
+}
+
+<div class="container mt-4">
+
+    <!-- ================= FILTERS ================= -->
+    <form method="get" id="filtersForm" class="mb-4">
+
+        <!-- Search by name -->
+        <div class="row mb-3">
+            <div class="col-md-8">
+                <input type="text"
+                       name="Search"
+                       value="@Model.Search"
+                       class="form-control"
+                       placeholder="ابحث باسم المنتج" />
+            </div>
+            <div class="col-md-4">
+                <button class="btn btn-primary w-100">
+                    بحث
+                </button>
+            </div>
+        </div>
+
+        <!-- Price -->
+        <div class="mb-3">
+            <label class="fw-bold">السعر</label>
+
+            <div class="d-flex gap-2">
+                <input type="number"
+                       name="MinPrice"
+                       value="@Model.MinPrice"
+                       class="form-control"
+                       placeholder="من" />
+
+                <input type="number"
+                       name="MaxPrice"
+                       value="@Model.MaxPrice"
+                       class="form-control"
+                       placeholder="إلى" />
+            </div>
+
+            <input type="range"
+                   min="0"
+                   max="@Model.MaxPriceInDb"
+                   value="@(Model.MaxPrice ?? Model.MaxPriceInDb)"
+                   class="form-range mt-2"
+                   oninput="syncPrice(this.value)" />
+        </div>
+
+        <!-- Categories -->
+        <div class="mb-3">
+            <label class="fw-bold">الفئات</label>
+            <div class="d-flex flex-wrap gap-2">
+                @foreach (var cat in Model.Categories)
+                {
+                    var active = Model.SelectedCategories.Contains(cat);
+                    <button type="button"
+                            class="btn category-btn @(active ? "active" : "")"
+                            onclick="toggleCategory('@cat')">
+                        @cat
+                    </button>
+                }
+            </div>
+        </div>
+
+        <!-- Sort -->
+        <div class="mb-3">
+            <select name="Sort"
+                    class="form-select"
+                    onchange="autoSubmit()">
+                <option value="">ترتيب افتراضي</option>
+                <option value="price_asc" selected="@(Model.Sort=="price_asc")">السعر من الأقل للأعلى</option>
+                <option value="price_desc" selected="@(Model.Sort=="price_desc")">السعر من الأعلى للأقل</option>
+                <option value="name_asc" selected="@(Model.Sort=="name_asc")">الاسم (أ → ي)</option>
+                <option value="name_desc" selected="@(Model.Sort=="name_desc")">الاسم (ي → أ)</option>
+            </select>
+        </div>
+
+        @foreach (var c in Model.SelectedCategories)
+        {
+            <input type="hidden" name="SelectedCategories" value="@c" />
+        }
+    </form>
+
+    <!-- ================= PRODUCTS ================= -->
+    <div class="row">
+        @foreach (var product in Model.Products)
+        {
+            <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="~/images/partners/aparol.jpeg"
+                             style="width:100%; height:180px; object-fit:contain;" />
+                    </div>
+
+                    <div class="product-info">
+                        <h5>@product.Name</h5>
+                        <p>@product.Price.ToEgyptianCurrency()</p>
+                        <small class="text-muted">
+                            @product.Category | متوفر: @product.AvailableQuantity
+                        </small>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<!-- ================= JS ================= -->
+<script>
+    function toggleCategory(cat) {
+        const form = document.getElementById("filtersForm");
+        const inputs = [...form.querySelectorAll("input[name='SelectedCategories']")];
+        const exists = inputs.find(i => i.value === cat);
+
+        if (exists) {
+            exists.remove();
+        } else {
+            const input = document.createElement("input");
+            input.type = "hidden";
+            input.name = "SelectedCategories";
+            input.value = cat;
+            form.appendChild(input);
+        }
+        form.submit();
+    }
+
+    function autoSubmit() {
+        document.getElementById("filtersForm").submit();
+    }
+
+    function syncPrice(val) {
+        document.querySelector("input[name='MaxPrice']").value = val;
+        autoSubmit();
+    }
+</script>

@@ -1,0 +1,213 @@
+@page
+@model BasetWeb.Pages.Admin.Products.AddModel
+@{
+    ViewData["Title"] = "إضافة منتج جديد";
+}
+
+<div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>إضافة منتج جديد</h1>
+        <a href="/Admin/Products" class="btn btn-outline-primary">
+            <i class="bi bi-arrow-left me-2"></i> العودة إلى قائمة المنتجات
+        </a>
+    </div>
+
+    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i> @Model.ErrorMessage
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <div class="card">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">
+                <i class="bi bi-plus-circle me-2"></i> إضافة منتج جديد
+            </h5>
+        </div>
+        <div class="card-body">
+            <form method="post" enctype="multipart/form-data">
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Product.Name" class="form-label"></label>
+                                <input asp-for="Product.Name" class="form-control" />
+                                <span asp-validation-for="Product.Name" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Product.SKU" class="form-label"></label>
+                                <div class="input-group">
+                                    <input asp-for="Product.SKU" class="form-control" />
+                                    <button type="button" class="btn btn-outline-secondary" onclick="generateSKU(true)" title="توليد رمز تلقائي">
+                                        <i class="bi bi-arrow-clockwise"></i>
+                                    </button>
+                                </div>
+                                <small class="form-text text-muted">سيتم توليد رمز تلقائياً إذا تُرك فارغاً</small>
+                                <span asp-validation-for="Product.SKU" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Product.Description" class="form-label"></label>
+                            <textarea asp-for="Product.Description" class="form-control" rows="3"></textarea>
+                            <span asp-validation-for="Product.Description" class="text-danger"></span>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Product.Category" class="form-label"></label>
+                                <select asp-for="Product.Category" class="form-select">
+                                    <option value="">-- اختر الفئة --</option>
+                                    @foreach (var category in Model.Categories)
+                                    {
+                                        <option value="@category">@category</option>
+                                    }
+                                    <option value="أخرى">أخرى</option>
+                                </select>
+                                <span asp-validation-for="Product.Category" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6 mb-3" id="newCategoryDiv" style="display: none;">
+                                <label asp-for="NewCategory" class="form-label">فئة جديدة</label>
+                                <input asp-for="NewCategory" class="form-control" />
+                                <span asp-validation-for="NewCategory" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Product.Price" class="form-label">السعر (ج.م)</label>
+                                <div class="input-group">
+                                    <span class="input-group-text">ج.م</span>
+                                    <input asp-for="Product.Price" class="form-control" type="number" step="0.01" min="0" />
+                                </div>
+                                <span asp-validation-for="Product.Price" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Product.AvailableQuantity" class="form-label"></label>
+                                <input asp-for="Product.AvailableQuantity" class="form-control" type="number" min="0" />
+                                <span asp-validation-for="Product.AvailableQuantity" class="text-danger"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="mb-3">
+                            <label for="ProductImage" class="form-label">صورة المنتج</label>
+                            <input type="file" id="ProductImage" name="ProductImage" class="form-control" accept="image/*" onchange="previewImage(this)" />
+                            <div class="mt-2 text-center">
+                                <img id="imagePreview" src="#" alt="معاينة الصورة" class="img-thumbnail" style="max-height: 200px; display: none;" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+                    <a href="/Admin/Products" class="btn btn-outline-secondary me-md-2">إلغاء</a>
+                    <button type="submit" class="btn btn-success" id="submitBtn">
+                        <i class="bi bi-check-circle me-2"></i> حفظ المنتج
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        // عرض معاينة الصورة عند اختيارها
+        function previewImage(input) {
+            var preview = document.getElementById('imagePreview');
+            if (input.files && input.files[0]) {
+                var reader = new FileReader();
+                reader.onload = function (e) {
+                    preview.src = e.target.result;
+                    preview.style.display = 'block';
+                }
+                reader.readAsDataURL(input.files[0]);
+            } else {
+                preview.style.display = 'none';
+            }
+        }
+
+        // إظهار حقل الفئة الجديدة عند اختيار "أخرى"
+        function toggleNewCategoryField() {
+            var categorySelect = document.getElementById('Product_Category');
+            var newCategoryDiv = document.getElementById('newCategoryDiv');
+            if (categorySelect.value === 'أخرى') {
+                newCategoryDiv.style.display = 'block';
+            } else {
+                newCategoryDiv.style.display = 'none';
+            }
+        }
+
+        document.getElementById('Product_Category').addEventListener('change', toggleNewCategoryField);
+        
+        // تشغيل الدالة عند تحميل الصفحة في حالة وجود خطأ وإعادة عرض الصفحة
+        document.addEventListener('DOMContentLoaded', function() {
+            toggleNewCategoryField();
+        });
+
+        // توليد رمز المنتج تلقائياً
+        function generateSKU(force = false) {
+            var productName = document.getElementById('Product_Name').value;
+            var productCategory = document.getElementById('Product_Category').value;
+            var newCategory = document.getElementById('NewCategory').value;
+            var skuField = document.getElementById('Product_SKU');
+            
+            // إذا كان الحقل مملوء ولم يتم الإجبار، لا تولد رمز جديد
+            if (skuField.value && !force) {
+                return;
+            }
+            
+            if (productName) {
+                var category = productCategory === 'أخرى' ? newCategory : productCategory;
+                
+                if (category) {
+                    var namePrefix = productName.length >= 3 ? productName.substring(0, 3).toUpperCase() : productName.toUpperCase();
+                    var categoryPrefix = category.length >= 3 ? category.substring(0, 3).toUpperCase() : category.toUpperCase();
+                    var randomNumber = Math.floor(Math.random() * 900) + 100;
+                    
+                    skuField.value = namePrefix + '-' + categoryPrefix + '-' + randomNumber;
+                } else if (productName) {
+                    // إذا لم تكن هناك فئة، استخدم اسم المنتج فقط
+                    var namePrefix = productName.length >= 3 ? productName.substring(0, 3).toUpperCase() : productName.toUpperCase();
+                    var randomNumber = Math.floor(Math.random() * 900) + 100;
+                    
+                    skuField.value = namePrefix + '-PRD-' + randomNumber;
+                }
+            }
+        }
+
+        // ربط الأحداث لتوليد رمز المنتج
+        document.getElementById('Product_Name').addEventListener('blur', function() {
+            if (!document.getElementById('Product_SKU').value) {
+                generateSKU();
+            }
+        });
+        document.getElementById('Product_Category').addEventListener('change', function() {
+            if (!document.getElementById('Product_SKU').value) {
+                generateSKU();
+            }
+        });
+        document.getElementById('NewCategory').addEventListener('blur', function() {
+            if (!document.getElementById('Product_SKU').value) {
+                generateSKU();
+            }
+        });
+
+        // منع الإرسال المتكرر للنموذج
+        document.querySelector('form').addEventListener('submit', function(e) {
+            var submitBtn = document.getElementById('submitBtn');
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="bi bi-hourglass-split me-2"></i> جاري الحفظ...';
+            
+            // إعادة تفعيل الزر بعد 5 ثوان في حالة عدم إعادة التوجيه
+            setTimeout(function() {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="bi bi-check-circle me-2"></i> حفظ المنتج';
+            }, 5000);
+        });
+    </script>
+}

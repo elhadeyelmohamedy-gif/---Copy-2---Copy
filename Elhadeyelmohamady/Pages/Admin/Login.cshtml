@@ -1,0 +1,274 @@
+@page
+@model BasetWeb.Pages.Admin.AdminLoginModel
+@{
+    ViewData["Title"] = "دخول الإدارة";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - الهدى المحمدى</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #6b5b47 0%, #8b7355 50%, #a0916f 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            padding: 20px;
+            position: relative;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 30% 70%, rgba(212, 175, 55, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 70% 30%, rgba(139, 115, 85, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .admin-login-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            max-width: 400px;
+            width: 100%;
+            position: relative;
+        }
+        
+        .back-btn {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            border-radius: 25px;
+            padding: 8px 16px;
+            font-size: 12px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+        
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .admin-header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 50px 30px 30px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .admin-header .shield-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+            opacity: 0.9;
+        }
+        
+        .admin-header h1 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .admin-header p {
+            opacity: 0.8;
+            margin: 0;
+            font-size: 14px;
+        }
+        
+        .admin-body {
+            padding: 40px 30px;
+        }
+        
+        .form-floating {
+            margin-bottom: 20px;
+        }
+        
+        .form-floating > .form-control {
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            padding: 20px 15px 8px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .form-floating > .form-control:focus {
+            border-color: #8b7355;
+            box-shadow: 0 0 0 0.2rem rgba(139, 115, 85, 0.25);
+        }
+        
+        .form-floating > label {
+            padding: 15px;
+            font-weight: 500;
+            color: #6c757d;
+        }
+        
+        .btn-admin {
+            background: linear-gradient(135deg, #6b5b47 0%, #8b7355 100%);
+            border: none;
+            border-radius: 12px;
+            padding: 15px;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            color: white;
+        }
+        
+        .btn-admin:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(139, 115, 85, 0.3);
+            color: white;
+        }
+        
+        .alert-custom {
+            border: none;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .alert-danger-custom {
+            background: rgba(220, 53, 69, 0.1);
+            color: #dc3545;
+            border-left: 4px solid #dc3545;
+        }
+        
+        .security-notice {
+            background: rgba(42, 82, 152, 0.1);
+            border: 1px solid rgba(42, 82, 152, 0.2);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        
+        .security-notice i {
+            color: #2a5298;
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+        
+        .security-notice p {
+            margin: 0;
+            font-size: 13px;
+            color: #6c757d;
+        }
+        
+        .footer-admin {
+            text-align: center;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #e9ecef;
+            color: #6c757d;
+            font-size: 12px;
+        }
+        
+        @@media (max-width: 576px) {
+            .admin-login-container {
+                margin: 10px;
+                border-radius: 15px;
+            }
+            
+            .admin-header {
+                padding: 40px 20px 20px;
+            }
+            
+            .admin-body {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-login-container">
+        <!-- زر العودة -->
+        <a href="/PhoneLogin" class="back-btn">
+            <i class="bi bi-arrow-left me-1"></i>العودة
+        </a>
+        
+        <div class="admin-header">
+            <div class="shield-icon">
+                <i class="bi bi-shield-lock"></i>
+            </div>
+            <h1>لوحة التحكم - الهدى المحمدى</h1>
+            <p>دخول المديرين والموظفين المخولين</p>
+        </div>
+        
+        <div class="admin-body">
+            <div class="security-notice">
+                <i class="bi bi-info-circle d-block"></i>
+                <p>هذه المنطقة مخصصة للمديرين والموظفين المخولين فقط</p>
+            </div>
+            
+            @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+            {
+                <div class="alert-custom alert-danger-custom" role="alert">
+                    <i class="bi bi-exclamation-triangle-fill me-2"></i>@Model.ErrorMessage
+                </div>
+            }
+            
+            <form method="post">
+                <div class="form-floating">
+                    <input asp-for="Username" class="form-control" required id="usernameInput" />
+                    <label for="usernameInput">اسم المستخدم</label>
+                    <span asp-validation-for="Username" class="text-danger"></span>
+                </div>
+                
+                <div class="form-floating">
+                    <input asp-for="Password" type="password" class="form-control" required id="passwordInput" />
+                    <label for="passwordInput">كلمة المرور</label>
+                    <span asp-validation-for="Password" class="text-danger"></span>
+                </div>
+                
+                <div class="d-grid">
+                    <button type="submit" class="btn btn-admin">
+                        <i class="bi bi-shield-check me-2"></i>دخول الإدارة
+                    </button>
+                </div>
+            </form>
+            
+            <div class="footer-admin">
+                <i class="bi bi-lock-fill me-1"></i>
+                جميع العمليات محمية ومسجلة
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jquery-validation@1.19.5/dist/jquery.validate.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jquery-validation-unobtrusive@3.2.12/dist/jquery.validate.unobtrusive.min.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // تركيز تلقائي على حقل اسم المستخدم
+            document.getElementById('usernameInput').focus();
+        });
+    </script>
+</body>
+</html>
